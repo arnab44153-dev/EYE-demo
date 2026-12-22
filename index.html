@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ILOVEYOU — In Every Language</title>
-  <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aclonica&family=Aladin&family=Alex+Brush&family=Allura&family=Almendra+Display&family=Amatic+SC:wght@700&family=Arizonia&family=Audiowide&family=Bad+Script&family=Baskervville:ital@0;1&family=Bellefair&family=Berkshire+Swash&family=Bilbo+Swash+Caps&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Bungee+Hairline&family=Bungee+Shade&family=Caesar+Dressing&family=Calligraffitti&family=Caveat:wght@600&family=Charm:wght@700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&family=Codystar&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Courgette&family=Covered+By+Your+Grace&family=Creepster&family=Croissant+One&family=DM+Serif+Display:ital@0;1&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Delius+Swash+Caps&family=Dorsa&family=Eater&family=Elsie+Swash+Caps&family=Engagement&family=Euphoria+Script&family=Expletus+Sans:wght@600&family=Fascinate+Inline&family=Felipa&family=Flamenco&family=Forum&family=Fredericka+the+Great&family=Glass+Antiqua&family=Gloria+Hallelujah&family=Great+Vibes&family=Gruppo&family=Herr+Von+Muellerhoff&family=Homemade+Apple&family=IM+Fell+English+SC&family=Italianno&family=Italiana&family=Julius+Sans+One&family=Kaushan+Script&family=Knewave&family=Kristi&family=La+Belle+Aurore&family=League+Script&family=Libre+Baskerville:ital@0;1&family=Limelight&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Lobster+Two:ital@1&family=Lovers+Quarrel&family=Macondo+Swash+Caps&family=Major+Mono+Display&family=Marcellus&family=Marck+Script&family=Meddon&family=Megrim&family=Merienda:wght@600&family=Michroma&family=Miltonian+Tattoo&family=Monsieur+La+Doulaise&family=Monoton&family=Montez&family=Mr+De+Haviland&family=Mrs+Saint+Delafield&family=Mystery+Quest&family=Nothing+You+Could+Do&family=Orbitron:wght@600&family=Pacifico&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;1,600&family=Poiret+One&family=Prata&family=Qwigley&family=Reenie+Beanie&family=Righteous&family=Rochester&family=Rouge+Script&family=Rozha+One&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Special+Elite&family=Syne:wght@700&family=Tangerine:wght@700&family=UnifrakturMaguntia&family=Yeseva+One&display=swap" /> -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Lobster+Two:ital@1&family=Lovers+Quarrel&family=Macondo+Swash+Caps&family=Major+Mono+Display&family=Marcellus&family=Marck+Script&family=Meddon&family=Megrim&family=Merienda:wght@600&family=Michroma&family=Miltonian+Tattoo&family=Monsieur+La+Doulaise&family=Monoton&family=Montez&family=Mr+De+Haviland&family=Mrs+Saint+Delafield&family=Mystery+Quest&family=Nothing+You+Could+Do&family=Orbitron:wght@600&family=Pacifico&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;1,600&family=Poiret+One&family=Prata&family=Qwigley&family=Reenie+Beanie&family=Righteous&family=Rochester&family=Rouge+Script&family=Rozha+One&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Special+Elite&family=Syne:wght@700&family=Tangerine:wght@700&family=UnifrakturMaguntia&family=Yeseva+One&display=swap" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -42,12 +42,12 @@
       cursor: grabbing;
     }
 
-    /* Top-middle hero name cycling through 100 font styles */
+    /* Top-middle hero text cycling through 100 unique font styles */
     #hero-name-wrap {
       position: fixed;
       top: max(16px, env(safe-area-inset-top, 16px));
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -10px);
       z-index: 24;
       pointer-events: none;
       text-align: center;
@@ -56,6 +56,17 @@
       align-items: center;
       justify-content: center;
       max-width: 92vw;
+      opacity: 0;
+      filter: blur(6px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #hero-name-wrap.revealed {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      filter: blur(0px);
     }
 
     #hero-name {
@@ -105,43 +116,12 @@
       opacity: 1;
     }
 
-    /* Floating phrase pill — shows ONLY the phrase */
-    #phrase-pill {
-      position: fixed;
-      left: 0;
-      top: 0;
-      transform: translate(-50%, -135%) scale(0.94);
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(10, 12, 24, 0.84);
-      border: 1px solid rgba(255, 218, 170, 0.36);
-      box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(246, 198, 130, 0.22);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: #fff6ea;
-      font-size: clamp(15px, 2.2vw, 20px);
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 30;
-    }
-
-    #phrase-pill.visible {
-      opacity: 1;
-      transform: translate(-50%, -145%) scale(1);
-    }
-
     /* Minimal floating glass control dock */
     #controls {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom, 18px));
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, 14px);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -154,6 +134,14 @@
       -webkit-backdrop-filter: blur(16px);
       z-index: 25;
       max-width: calc(100vw - 24px);
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #controls.revealed {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .ctrl-btn {
@@ -362,14 +350,12 @@
       // Anatomical eye regions in normalized [0..1] portrait coordinates
       const EYES = [
         {
-          // Left eye in photo (her right eye)
           cx: 0.232, cy: 0.592,
           rx: 0.168, ry: 0.118,
           irisX: 0.228, irisY: 0.585, irisR: 0.068,
           tilt: 0.08
         },
         {
-          // Right eye in photo (her left eye)
           cx: 0.788, cy: 0.618,
           rx: 0.136, ry: 0.122,
           irisX: 0.784, irisY: 0.606, irisR: 0.065,
@@ -379,6 +365,8 @@
 
       const canvas = document.getElementById("stage");
       const ctx = canvas.getContext("2d", { alpha: false });
+      const heroNameWrap = document.getElementById("hero-name-wrap");
+      const controlsEl = document.getElementById("controls");
       const hintEl = document.getElementById("hint");
       const zoomReadout = document.getElementById("zoom-readout");
       const btnZoomIn = document.getElementById("btn-zoom-in");
@@ -431,7 +419,45 @@
 
       // Interaction state
       let ready = false;
-      let fadeIn = 1;
+      let fadeIn = 0;
+
+      // Crisp particle-assembly intro state (tiny clean stardust -> eyes -> typographic portrait)
+      const INTRO_BUCKETS = 12;
+      const introBuckets = Array.from({ length: INTRO_BUCKETS }, () => []);
+      const introBucketStyles = [];
+      for (let b = 0; b < INTRO_BUCKETS; b++) {
+        const t = b / (INTRO_BUCKETS - 1);
+        const lum = Math.round(95 + t * 160);
+        const alpha = (0.38 + t * 0.62).toFixed(3);
+        introBucketStyles.push(`rgba(${lum},${lum},${lum},${alpha})`);
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const intro = {
+        active: false,
+        done: false,
+        startTime: 0,
+        uiRevealed: false,
+        totalDuration: prefersReducedMotion ? 0.55 : 2.18
+      };
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function startIntro(now) {
+        intro.active = true;
+        intro.done = false;
+        intro.startTime = now;
+        intro.uiRevealed = false;
+        fadeIn = 0;
+        if (heroNameWrap) heroNameWrap.classList.remove("revealed");
+        if (controlsEl) controlsEl.classList.remove("revealed");
+        blink.active = false;
+        blink.amount = 0;
+        blink.nextAutoAt = now + (prefersReducedMotion ? 1100 : 2650);
+      }
       let hoveredToken = null;
       let activeHoverAnim = { token: null, scale: 1, glow: 0, startTime: 0 };
       let pointerScreen = { x: -9999, y: -9999, active: false };
@@ -518,16 +544,6 @@
         return { x: wx, y: wy };
       }
 
-      function worldToScreen(wx, wy) {
-        const cx = vw * 0.5 + view.tx;
-        const cy = vh * 0.5 + view.ty;
-        const totalScale = fitScale * view.scale;
-        return {
-          x: (wx - PW * 0.5) * totalScale + cx,
-          y: (wy - PH * 0.5) * totalScale + cy
-        };
-      }
-
       function clampPan() {
         const totalW = PW * fitScale * view.targetScale;
         const totalH = PH * fitScale * view.targetScale;
@@ -570,7 +586,6 @@
         blink.startTime = now;
       }
 
-      // Compute elliptical space-vignette alpha so portrait melts organically into space
       function vignetteMask(nx, ny) {
         const dx = (nx - 0.50) / 0.50;
         const dy = (ny - 0.52) / 0.48;
@@ -581,12 +596,11 @@
         return 1 - t * t * (3 - 2 * t);
       }
 
-      // Check if point is near an iris for gentle starlight-hazel enhancement
       function irisBoost(nx, ny) {
         for (let i = 0; i < EYES.length; i++) {
           const e = EYES[i];
           const dx = nx - e.irisX;
-          const dy = (ny - e.irisY) * 0.5; // adjust for 2:1 aspect ratio
+          const dy = (ny - e.irisY) * 0.5;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < e.irisR) {
             return 1 - dist / e.irisR;
@@ -595,7 +609,6 @@
         return 0;
       }
 
-      // Build the high-res typographic portrait canvases from the sampled eye photo
       function buildTypographicPortrait(img) {
         const sw = img.naturalWidth || 440;
         const sh = img.naturalHeight || 220;
@@ -613,7 +626,6 @@
           return [pixels[idx], pixels[idx + 1], pixels[idx + 2]];
         }
 
-        // Pre-clear canvases
         baseCtx.clearRect(0, 0, PW, PH);
         closedCtx.clearRect(0, 0, PW, PH);
         baseCtx.font = FONT_FAMILY;
@@ -624,7 +636,6 @@
         phraseRows.length = 0;
         shimmerTokens.length = 0;
 
-        // Build weighted phrase pool where English "I love you" is dominant (~46%) while all 74 languages weave around it
         let phraseCursor = 0;
         const others = PHRASES.slice(1);
         const pool = [];
@@ -642,24 +653,20 @@
           const y = (r + 0.5) * ROW_H;
           const ny = y / PH;
           const rowTokens = [];
-          // Slight stagger per row for organic tapestry look
           let x = -((r * 47) % 130);
 
           while (x < PW + 20) {
             const phrase = pool[phraseCursor % pool.length];
             phraseCursor++;
-            // Advance with slight prime step so rows never repeat vertically
             if (phraseCursor % pool.length === 0) phraseCursor += 7;
 
             const phraseW = baseCtx.measureText(phrase).width;
             const sepW = 5;
 
-            // Compute phrase center visibility
             const midNx = (x + phraseW * 0.5) / PW;
             const vigMid = vignetteMask(midNx, ny);
 
             if (vigMid > 0.015 && x + phraseW > 0 && x < PW) {
-              // Draw character-by-character so every letter carries exact eye luminance & hazel-gold color
               let cx = x;
               let avgLum = 0;
               let charCount = 0;
@@ -678,7 +685,6 @@
                     avgLum += lum;
                     charCount++;
 
-                    // Check if character falls inside either open eye socket
                     let inEyeSocket = false;
                     for (let eIdx = 0; eIdx < EYES.length; eIdx++) {
                       const e = EYES[eIdx];
@@ -691,17 +697,13 @@
                     }
 
                     const iris = irisBoost(nx, ny);
-                    // Eye-sculpted contrast: make sclera, iris & catchlights luminous focal points while keeping lashes/pupil/brows/bindi crisp dark
                     let effLum = lum;
                     if (inEyeSocket) {
-                      // Boost midtones/highlights inside the eye socket so sclera & hazel iris shine clearly
                       effLum = lum < 0.16 ? lum * 0.45 : Math.min(1, Math.pow(lum, 0.62) * 1.28);
                     } else {
-                      // Slightly compress bright skin/nose highlights so her eyes command focus
                       effLum = lum < 0.18 ? lum * 0.55 : Math.pow(lum, 0.78) * 0.96;
                     }
 
-                    // Pure cinematic monochrome silver-white black & white grading
                     let grayVal = effLum * 255;
                     if (inEyeSocket && iris <= 0.05 && lum > 0.22) {
                       grayVal = Math.min(255, grayVal * 1.18 + 38);
@@ -714,12 +716,10 @@
                     }
                     const g = Math.min(255, Math.max(0, Math.round(grayVal)));
 
-                    // Negative-space carving: dark lashes/pupil/brows/bindi stay pure velvet black
                     const alpha = Math.min(1, (0.022 + effLum * 1.06) * vig);
                     baseCtx.fillStyle = `rgba(${g},${g},${g},${alpha.toFixed(3)})`;
                     baseCtx.fillText(ch, cx, y);
 
-                    // Paint monochrome closed-eyelid text on closedCanvas inside eye bounds
                     let inEye = false;
                     for (let eIdx = 0; eIdx < EYES.length; eIdx++) {
                       const e = EYES[eIdx];
@@ -757,7 +757,6 @@
               };
               rowTokens.push(token);
 
-              // Pick ~32 luminous phrases across the portrait for gentle starlight shimmer
               if (token.lum > 0.32 && token.vig > 0.55 && rand() < 0.04) {
                 shimmerTokens.push(token);
               }
@@ -769,17 +768,94 @@
           phraseRows.push(rowTokens);
         }
 
+        // Build tiny crisp particle cloud sampled directly from the eyes portrait
+        for (let b = 0; b < INTRO_BUCKETS; b++) introBuckets[b].length = 0;
+        const P_COLS = 156;
+        const P_ROWS = 78;
+        const cellW = PW / P_COLS;
+        const cellH = PH / P_ROWS;
+        const cxMid = PW * 0.5;
+        const cyMid = PH * 0.5;
+
+        for (let r = 0; r < P_ROWS; r++) {
+          const ty = (r + 0.5) * cellH;
+          const ny = ty / PH;
+          for (let c = 0; c < P_COLS; c++) {
+            const tx = (c + 0.5) * cellW;
+            const nx = tx / PW;
+            const vig = vignetteMask(nx, ny);
+            if (vig <= 0.02) continue;
+
+            const [pr, pg, pb] = samplePixel(nx, ny);
+            const lum = (0.299 * pr + 0.587 * pg + 0.114 * pb) / 255;
+
+            let inEyeSocket = false;
+            for (let eIdx = 0; eIdx < EYES.length; eIdx++) {
+              const e = EYES[eIdx];
+              const edx = (nx - e.cx) / (e.rx * 1.02);
+              const edy = (ny - e.cy) / (e.ry * 0.96);
+              if (edx * edx + edy * edy <= 1.0) {
+                inEyeSocket = true;
+                break;
+              }
+            }
+            const iris = irisBoost(nx, ny);
+            let effLum = inEyeSocket
+              ? (lum < 0.16 ? lum * 0.42 : Math.min(1, Math.pow(lum, 0.62) * 1.28))
+              : (lum < 0.18 ? lum * 0.52 : Math.pow(lum, 0.78) * 0.96);
+            if (inEyeSocket && iris <= 0.05 && lum > 0.22) effLum = Math.min(1, effLum * 1.16 + 0.14);
+            if (iris > 0.04 && lum > 0.13) effLum = Math.min(1, effLum + iris * 0.34);
+            if (inEyeSocket && lum > 0.52) effLum = Math.min(1, effLum + 0.22);
+
+            const strength = effLum * vig;
+            if (strength < 0.065) continue;
+
+            // Scattered stardust cloud start position (organic elliptical dispersion)
+            const ang = rand() * Math.PI * 2;
+            const rad = Math.pow(rand(), 0.68);
+            const sx = cxMid + Math.cos(ang) * rad * PW * 0.78 + (rand() - 0.5) * 160;
+            const sy = cyMid + Math.sin(ang) * rad * PH * 0.95 + (rand() - 0.5) * 140;
+
+            // Subtle curved swirl control point for fresh, fluid trajectory
+            const dx = tx - sx;
+            const dy = ty - sy;
+            const swirlMag = (0.12 + rand() * 0.16) * (rand() < 0.5 ? 1 : -1);
+            const mx = (sx + tx) * 0.5 - dy * swirlMag;
+            const my = (sy + ty) * 0.5 + dx * swirlMag;
+
+            // Eyes converge slightly first, outer features lock in right behind
+            let minEyeDist = 1;
+            for (let eIdx = 0; eIdx < EYES.length; eIdx++) {
+              const e = EYES[eIdx];
+              const dEye = Math.hypot((nx - e.cx) * 1.35, (ny - e.cy) * 0.9);
+              if (dEye < minEyeDist) minEyeDist = dEye;
+            }
+            const delay = 0.06 + Math.min(0.32, minEyeDist * 0.42) + rand() * 0.14;
+            const dur = 0.98 + rand() * 0.28;
+            const targetSize = 1.9 + strength * 3.1;
+            const startSize = 2.0 + rand() * 2.6;
+            const driftPhase = rand() * Math.PI * 2;
+
+            const bucketIdx = Math.min(INTRO_BUCKETS - 1, Math.floor(strength * INTRO_BUCKETS));
+            introBuckets[bucketIdx].push({
+              sx, sy, mx, my, tx, ty,
+              delay, dur,
+              startSize, targetSize,
+              driftPhase
+            });
+          }
+        }
+
         ready = true;
-        blink.nextAutoAt = performance.now() + 1500; // romantic first blink shortly after reveal
+        startIntro(performance.now());
         setTimeout(() => {
           if (!hintDismissed) hintEl.classList.add("visible");
           setTimeout(() => {
             hintEl.classList.remove("visible");
           }, 5600);
-        }, 700);
+        }, prefersReducedMotion ? 800 : 2400);
       }
 
-      // Fast O(1) row-indexed phrase lookup
       function findTokenAt(wx, wy) {
         if (!ready || wx < 0 || wx > PW || wy < 0 || wy > PH) return null;
         const rowIdx = Math.floor(wy / ROW_H);
@@ -814,7 +890,6 @@
         hoveredToken = null;
       }
 
-      // Draw closed-eyelid sweep for a single eye during blink
       function drawEyelidBlink(eye, amt) {
         if (amt <= 0.004) return;
         const cx = eye.cx * PW;
@@ -822,12 +897,10 @@
         const rx = eye.rx * PW;
         const ry = eye.ry * PH;
 
-        // Upper lid curve sweeps from top of eye (-ry) down to bottom (+ry * 0.85)
         const lidY = cy - ry + (ry * 1.92) * amt;
         const archControlY = lidY + (1 - amt) * (-ry * 0.45) + amt * (ry * 0.25);
 
         ctx.save();
-        // Clip to the eye's almond silhouette above the sweeping lid
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx * 1.05, ry * 1.18, eye.tilt, 0, Math.PI * 2);
         ctx.clip();
@@ -840,11 +913,9 @@
         ctx.closePath();
         ctx.clip();
 
-        // Dark cosmic mask hides the open iris underneath
         ctx.fillStyle = "rgba(4, 5, 11, 0.96)";
         ctx.fillRect(cx - rx * 1.2, cy - ry * 1.3, rx * 2.4, ry * 2.6);
 
-        // Stamp glowing closed-eyelid "I love you" typography
         ctx.drawImage(
           closedCanvas,
           cx - rx * 1.2, cy - ry * 1.3, rx * 2.4, ry * 2.6,
@@ -852,7 +923,6 @@
         );
         ctx.restore();
 
-        // Delicate lash-line crescent sweeping smoothly downward
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(cx - rx * 0.96, cy + (lidY - cy) * 0.55);
@@ -862,7 +932,6 @@
         ctx.lineCap = "round";
         ctx.stroke();
 
-        // Soft champagne-gold rim highlight just above the lash line
         ctx.beginPath();
         ctx.moveTo(cx - rx * 0.85, cy + (lidY - cy) * 0.55 - 4);
         ctx.quadraticCurveTo(cx, archControlY - 3, cx + rx * 0.85, cy + (lidY - cy) * 0.55 - 4);
@@ -872,22 +941,57 @@
         ctx.restore();
       }
 
-      // Main 60fps render loop
       function render(now) {
-        ambientAudio.tryAutoplayOnOpen();
-      requestAnimationFrame(render);
+        requestAnimationFrame(render);
 
-        // Smooth camera interpolation
         view.scale += (view.targetScale - view.scale) * 0.14;
         view.tx += (view.targetTx - view.tx) * 0.14;
         view.ty += (view.targetTy - view.ty) * 0.14;
 
-        // Smooth fade-in
-        if (ready && fadeIn < 1) {
-          fadeIn = Math.min(1, fadeIn + 0.018);
+        let introElapsed = 0;
+        let particleAlpha = 0;
+        let lockBloom = 0;
+        if (ready) {
+          if (intro.active) {
+            introElapsed = (now - intro.startTime) * 0.001;
+            if (prefersReducedMotion) {
+              fadeIn = smoothstep(0.0, 0.55, introElapsed);
+              particleAlpha = 0;
+              if (!intro.uiRevealed && introElapsed >= 0.2) {
+                intro.uiRevealed = true;
+                if (heroNameWrap) heroNameWrap.classList.add("revealed");
+                if (controlsEl) controlsEl.classList.add("revealed");
+              }
+              if (introElapsed >= intro.totalDuration) {
+                fadeIn = 1;
+                intro.active = false;
+                intro.done = true;
+              }
+            } else {
+              const cloudIn = smoothstep(0.0, 0.22, introElapsed);
+              const cloudOut = 1 - smoothstep(1.52, 2.12, introElapsed);
+              particleAlpha = cloudIn * cloudOut;
+              fadeIn = smoothstep(1.30, 1.98, introElapsed);
+              const bloomT = Math.max(0, Math.min(1, (introElapsed - 1.28) / 0.82));
+              lockBloom = Math.sin(Math.PI * bloomT);
+
+              if (!intro.uiRevealed && introElapsed >= 1.36) {
+                intro.uiRevealed = true;
+                if (heroNameWrap) heroNameWrap.classList.add("revealed");
+                if (controlsEl) controlsEl.classList.add("revealed");
+              }
+              if (introElapsed >= intro.totalDuration) {
+                fadeIn = 1;
+                particleAlpha = 0;
+                intro.active = false;
+                intro.done = true;
+              }
+            }
+          } else {
+            fadeIn = 1;
+          }
         }
 
-        // Update blink timeline
         if (ready) {
           if (!blink.active && now >= blink.nextAutoAt) {
             triggerBlink(now);
@@ -904,7 +1008,6 @@
               blink.amount = 1;
             } else if (elapsed < total) {
               const t = (elapsed - blink.closeDur - blink.holdDur) / blink.openDur;
-              // Slow, tender opening curve
               const easeOut = 1 - Math.pow(1 - t, 2.6);
               blink.amount = 1 - easeOut;
             } else {
@@ -917,7 +1020,6 @@
         ctx.save();
         ctx.scale(dpr, dpr);
 
-        // 1. Deep-black space backdrop
         const bgGrad = ctx.createRadialGradient(vw * 0.5, vh * 0.48, 20, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.78);
         bgGrad.addColorStop(0, "#090a0d");
         bgGrad.addColorStop(0.52, "#040406");
@@ -925,7 +1027,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, vw, vh);
 
-        // 2. Twinkling deep-space starfield with gentle parallax
         const tSec = now * 0.001;
         const parX = view.tx * 0.06;
         const parY = view.ty * 0.06;
@@ -959,27 +1060,71 @@
           const cx = vw * 0.5 + view.tx;
           const cy = vh * 0.5 + view.ty;
 
-          // 3. Subtle breathing cosmic glow behind her eyes
           const breath = 0.86 + 0.14 * Math.sin(tSec * 0.75);
+          const auraStrength = Math.max(fadeIn, particleAlpha * 0.55) + lockBloom * 0.55;
           const auraR = Math.max(PW, PH) * totalScale * 0.46;
           const aura = ctx.createRadialGradient(cx, cy, auraR * 0.08, cx, cy, auraR);
-          aura.addColorStop(0, `rgba(255, 255, 255, ${(0.065 * breath * fadeIn).toFixed(3)})`);
-          aura.addColorStop(0.5, `rgba(180, 190, 210, ${(0.025 * breath * fadeIn).toFixed(3)})`);
+          aura.addColorStop(0, `rgba(255, 255, 255, ${(0.065 * breath * auraStrength).toFixed(3)})`);
+          aura.addColorStop(0.5, `rgba(180, 190, 210, ${(0.025 * breath * auraStrength).toFixed(3)})`);
           aura.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = aura;
           ctx.fillRect(0, 0, vw, vh);
 
-          // 4. Portrait world space
           ctx.save();
-          ctx.globalAlpha = fadeIn;
           ctx.translate(cx, cy);
           ctx.scale(totalScale, totalScale);
           ctx.translate(-PW * 0.5, -PH * 0.5);
 
-          // Base high-res typographic eye portrait
-          ctx.drawImage(baseCanvas, 0, 0);
+          // Draw high-res typographic portrait as it crystallizes in
+          if (fadeIn > 0.004) {
+            ctx.save();
+            ctx.globalAlpha = fadeIn;
+            ctx.drawImage(baseCanvas, 0, 0);
+            ctx.restore();
+          }
 
-          // Soft ambient starlight shimmer on selected phrases
+          // Draw tiny crisp converging intro particles (auto-skipped once intro finishes)
+          if (intro.active && particleAlpha > 0.004) {
+            ctx.save();
+            ctx.globalAlpha = particleAlpha;
+            for (let b = 0; b < INTRO_BUCKETS; b++) {
+              const bucket = introBuckets[b];
+              const len = bucket.length;
+              if (len === 0) continue;
+              ctx.fillStyle = introBucketStyles[b];
+              for (let i = 0; i < len; i++) {
+                const p = bucket[i];
+                const rawT = (introElapsed - p.delay) / p.dur;
+                let px, py, sz;
+                if (rawT <= 0) {
+                  // Alive gentle drift while suspended in stardust cloud
+                  const drift = introElapsed * 3.2 + p.driftPhase;
+                  px = p.sx + Math.cos(drift) * 10;
+                  py = p.sy + Math.sin(drift * 1.15) * 10;
+                  sz = p.startSize;
+                } else if (rawT >= 1) {
+                  px = p.tx;
+                  py = p.ty;
+                  sz = p.targetSize;
+                } else {
+                  // C2-smooth fast-fresh magnetic easing (snappy launch, silky lock-in)
+                  const s = rawT * rawT * (3 - 2 * rawT);
+                  const ease = 1 - (1 - s) * (1 - s);
+                  const eInv = 1 - ease;
+                  px = eInv * eInv * p.sx + 2 * eInv * ease * p.mx + ease * ease * p.tx;
+                  py = eInv * eInv * p.sy + 2 * eInv * ease * p.my + ease * ease * p.ty;
+                  sz = p.startSize + (p.targetSize - p.startSize) * ease;
+                }
+                const half = sz * 0.5;
+                ctx.fillRect(px - half, py - half, sz, sz);
+              }
+            }
+            ctx.restore();
+          }
+
+          ctx.globalAlpha = fadeIn;
+
+          if (fadeIn > 0.05) {
           ctx.font = FONT_FAMILY;
           ctx.textBaseline = "middle";
           for (let i = 0; i < shimmerTokens.length; i++) {
@@ -994,15 +1139,14 @@
               ctx.restore();
             }
           }
+          }
 
-          // Anatomical typographic blink on both eyes
           if (blink.amount > 0.004) {
             for (let i = 0; i < EYES.length; i++) {
               drawEyelidBlink(EYES[i], blink.amount);
             }
           }
 
-          // 5. Text-only hover animation (no spotlight circle, no tooltip box)
           const targetGlow = (pointerScreen.active && hoveredToken) ? 1 : 0;
           activeHoverAnim.glow += (targetGlow - activeHoverAnim.glow) * 0.18;
           if (activeHoverAnim.token && activeHoverAnim.glow > 0.02) {
@@ -1018,7 +1162,6 @@
             ctx.scale(textScale, textScale);
             ctx.translate(-midX, -midY);
 
-            // Soft crisp dark halo behind ONLY the lifted letters so it stays effortlessly readable
             ctx.font = FONT_FAMILY;
             ctx.textBaseline = "middle";
             ctx.lineJoin = "round";
@@ -1026,7 +1169,6 @@
             ctx.strokeStyle = `rgba(0, 0, 0, ${(0.88 * gAmt).toFixed(3)})`;
             ctx.strokeText(ht.text, ht.x, ht.cy);
 
-            // Luminous animated starlight-white glow on the text itself
             ctx.shadowColor = `rgba(255, 255, 255, ${(0.95 * gAmt).toFixed(3)})`;
             ctx.shadowBlur = 18 * gAmt + 4 * Math.sin(tSec * 5);
             ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, 0.35 + 0.65 * gAmt).toFixed(3)})`;
@@ -1091,7 +1233,6 @@
               this.syncUI();
               removeUnlockListeners();
             }).catch(() => {
-              // Browser blocked unmuted autoplay until first interaction; unlock silently on first tap/click
               this.syncUI();
             });
           }
@@ -1102,7 +1243,6 @@
       bgAudio.addEventListener("pause", () => ambientAudio.syncUI());
 
       function unlockAudioOnGesture(e) {
-        // Don't hijack if user specifically clicked the Sound button itself
         if (e && e.target && btnSound.contains(e.target)) {
           removeUnlockListeners();
           return;
@@ -1232,11 +1372,15 @@
       });
 
       btnReset.addEventListener("click", () => {
+        const alreadyReset = Math.abs(view.targetScale - 1) < 0.02 && Math.abs(view.targetTx) < 2 && Math.abs(view.targetTy) < 2;
         view.targetScale = 1;
         view.targetTx = 0;
         view.targetTy = 0;
         clearHover();
         updateZoomReadout();
+        if (alreadyReset && ready) {
+          startIntro(performance.now());
+        }
       });
 
       btnBlink.addEventListener("click", () => {
@@ -1252,113 +1396,111 @@
 
       window.addEventListener("resize", resize);
 
-      // ---- 100 Unique Fonts Cycler for SUSMITA / Susmita (zero duplicate fonts) ----
+      // ---- 100 Unique Fonts Cycler for ILOVEYOU / Iloveyou (zero duplicate fonts) ----
       const heroNameEl = document.getElementById("hero-name");
-      // Each entry: [fontFamily, displayText ("SUSMITA" or "Susmita"), letterSpacing, sizeBoost, italic]
       const UNIQUE_NAME_FONTS = [
-        ["'Playfair Display', serif", "SUSMITA", "0.22em", 1.00, false],
-        ["'Great Vibes', cursive", "Susmita", "0.06em", 1.38, false],
-        ["'Cinzel', serif", "SUSMITA", "0.28em", 1.02, false],
-        ["'Dancing Script', cursive", "Susmita", "0.05em", 1.30, false],
-        ["'Bodoni Moda', serif", "SUSMITA", "0.20em", 1.02, true],
-        ["'Alex Brush', cursive", "Susmita", "0.05em", 1.36, false],
-        ["'Abril Fatface', serif", "SUSMITA", "0.14em", 1.04, false],
-        ["'Allura', cursive", "Susmita", "0.06em", 1.38, false],
-        ["'Orbitron', sans-serif", "SUSMITA", "0.26em", 0.94, false],
-        ["'Sacramento', cursive", "Susmita", "0.06em", 1.42, false],
-        ["'Cormorant Garamond', serif", "Susmita", "0.18em", 1.16, true],
-        ["'Parisienne', cursive", "Susmita", "0.06em", 1.32, false],
-        ["'Cinzel Decorative', serif", "SUSMITA", "0.18em", 1.00, false],
-        ["'Pinyon Script', cursive", "Susmita", "0.06em", 1.38, false],
-        ["'Poiret One', sans-serif", "SUSMITA", "0.30em", 1.08, false],
-        ["'Tangerine', cursive", "Susmita", "0.06em", 1.55, false],
-        ["'UnifrakturMaguntia', serif", "Susmita", "0.10em", 1.18, false],
-        ["'Monoton', cursive", "SUSMITA", "0.18em", 0.98, false],
-        ["'Satisfy', cursive", "Susmita", "0.06em", 1.28, false],
-        ["'Italiana', serif", "SUSMITA", "0.28em", 1.08, false],
-        ["'Caveat', cursive", "Susmita", "0.06em", 1.32, false],
-        ["'Syne', sans-serif", "SUSMITA", "0.18em", 0.96, false],
-        ["'Arizonia', cursive", "Susmita", "0.06em", 1.36, false],
-        ["'DM Serif Display', serif", "SUSMITA", "0.18em", 1.06, false],
-        ["'Bad Script', cursive", "Susmita", "0.08em", 1.22, false],
-        ["'Libre Baskerville', serif", "SUSMITA", "0.22em", 0.96, false],
-        ["'Berkshire Swash', cursive", "Susmita", "0.06em", 1.18, false],
-        ["'Julius Sans One', sans-serif", "SUSMITA", "0.30em", 1.02, false],
-        ["'Bilbo Swash Caps', cursive", "Susmita", "0.06em", 1.42, false],
-        ["'Yeseva One', serif", "SUSMITA", "0.18em", 1.04, false],
-        ["'Calligraffitti', cursive", "Susmita", "0.08em", 1.22, false],
-        ["'Prata', serif", "SUSMITA", "0.24em", 1.04, false],
-        ["'Charm', cursive", "Susmita", "0.08em", 1.24, false],
-        ["'Rozha One', serif", "SUSMITA", "0.16em", 1.12, false],
-        ["'Courgette', cursive", "Susmita", "0.06em", 1.18, false],
-        ["'Righteous', sans-serif", "SUSMITA", "0.18em", 1.02, false],
-        ["'Euphoria Script', cursive", "Susmita", "0.06em", 1.40, false],
-        ["'Megrim', cursive", "SUSMITA", "0.24em", 1.08, false],
-        ["'Felipa', cursive", "Susmita", "0.08em", 1.24, false],
-        ["'Audiowide', sans-serif", "SUSMITA", "0.20em", 0.94, false],
-        ["'Herr Von Muellerhoff', cursive", "Susmita", "0.06em", 1.50, false],
-        ["'Baskervville', serif", "Susmita", "0.20em", 1.10, true],
-        ["'Italianno', cursive", "Susmita", "0.06em", 1.48, false],
-        ["'Bellefair', serif", "SUSMITA", "0.26em", 1.12, false],
-        ["'Kaushan Script', cursive", "Susmita", "0.06em", 1.22, false],
-        ["'Bungee Hairline', sans-serif", "SUSMITA", "0.24em", 0.96, false],
-        ["'Kristi', cursive", "Susmita", "0.08em", 1.48, false],
-        ["'Bungee Shade', cursive", "SUSMITA", "0.14em", 0.96, false],
-        ["'La Belle Aurore', cursive", "Susmita", "0.06em", 1.32, false],
-        ["'Caesar Dressing', cursive", "SUSMITA", "0.22em", 1.08, false],
-        ["'League Script', cursive", "Susmita", "0.06em", 1.38, false],
-        ["'Codystar', cursive", "SUSMITA", "0.26em", 1.02, false],
-        ["'Lobster', cursive", "Susmita", "0.06em", 1.20, false],
-        ["'Dorsa', sans-serif", "SUSMITA", "0.32em", 1.28, false],
-        ["'Lobster Two', cursive", "Susmita", "0.06em", 1.24, true],
-        ["'Elsie Swash Caps', serif", "Susmita", "0.10em", 1.14, false],
-        ["'Lovers Quarrel', cursive", "Susmita", "0.06em", 1.52, false],
-        ["'Expletus Sans', sans-serif", "SUSMITA", "0.20em", 0.98, false],
-        ["'Marck Script', cursive", "Susmita", "0.06em", 1.30, false],
-        ["'Fascinate Inline', cursive", "SUSMITA", "0.16em", 1.06, false],
-        ["'Meddon', cursive", "Susmita", "0.06em", 1.02, false],
-        ["'Flamenco', cursive", "SUSMITA", "0.22em", 1.12, false],
-        ["'Merienda', cursive", "Susmita", "0.06em", 1.12, false],
-        ["'Forum', serif", "SUSMITA", "0.26em", 1.10, false],
-        ["'Monsieur La Doulaise', cursive", "Susmita", "0.06em", 1.46, false],
-        ["'Fredericka the Great', serif", "SUSMITA", "0.16em", 1.08, false],
-        ["'Montez', cursive", "Susmita", "0.06em", 1.36, false],
-        ["'Glass Antiqua', cursive", "Susmita", "0.14em", 1.18, false],
-        ["'Mr De Haviland', cursive", "Susmita", "0.06em", 1.46, false],
-        ["'Gruppo', sans-serif", "SUSMITA", "0.32em", 1.12, false],
-        ["'Mrs Saint Delafield', cursive", "Susmita", "0.06em", 1.44, false],
-        ["'IM Fell English SC', serif", "Susmita", "0.22em", 1.12, false],
-        ["'Nothing You Could Do', cursive", "Susmita", "0.08em", 1.22, false],
-        ["'Limelight', cursive", "SUSMITA", "0.16em", 1.04, false],
-        ["'Pacifico', cursive", "Susmita", "0.06em", 1.18, false],
-        ["'Macondo Swash Caps', cursive", "Susmita", "0.12em", 1.16, false],
-        ["'Petit Formal Script', cursive", "Susmita", "0.06em", 1.18, false],
-        ["'Major Mono Display', monospace", "SUSMITA", "0.18em", 0.96, false],
-        ["'Qwigley', cursive", "Susmita", "0.06em", 1.54, false],
-        ["'Marcellus', serif", "SUSMITA", "0.26em", 1.06, false],
-        ["'Reenie Beanie', cursive", "Susmita", "0.08em", 1.44, false],
-        ["'Michroma', sans-serif", "SUSMITA", "0.26em", 0.88, false],
-        ["'Rochester', cursive", "Susmita", "0.06em", 1.32, false],
-        ["'Special Elite', monospace", "SUSMITA", "0.20em", 1.00, false],
-        ["'Rouge Script', cursive", "Susmita", "0.06em", 1.42, false],
-        ["'Aclonica', sans-serif", "SUSMITA", "0.18em", 1.00, false],
-        ["'Shadows Into Light', cursive", "Susmita", "0.10em", 1.24, false],
-        ["'Aladin', cursive", "Susmita", "0.10em", 1.24, false],
-        ["'Almendra Display', serif", "Susmita", "0.14em", 1.24, false],
-        ["'Amatic SC', cursive", "SUSMITA", "0.24em", 1.32, false],
-        ["'Covered By Your Grace', cursive", "Susmita", "0.08em", 1.28, false],
-        ["'Croissant One', cursive", "Susmita", "0.08em", 1.14, false],
-        ["'Delius Swash Caps', cursive", "Susmita", "0.08em", 1.14, false],
-        ["'Engagement', cursive", "Susmita", "0.06em", 1.46, false],
-        ["'Gloria Hallelujah', cursive", "Susmita", "0.08em", 1.12, false],
-        ["'Homemade Apple', cursive", "Susmita", "0.06em", 1.04, false],
-        ["'Knewave', cursive", "SUSMITA", "0.16em", 1.06, false],
-        ["'Miltonian Tattoo', serif", "SUSMITA", "0.12em", 1.04, false],
-        ["'Mystery Quest', cursive", "Susmita", "0.10em", 1.16, false],
-        ["Georgia, serif", "SUSMITA", "0.26em", 1.02, true]
+        ["'Playfair Display', serif", "ILOVEYOU", "0.22em", 1.00, false],
+        ["'Great Vibes', cursive", "Iloveyou", "0.06em", 1.38, false],
+        ["'Cinzel', serif", "ILOVEYOU", "0.28em", 1.02, false],
+        ["'Dancing Script', cursive", "Iloveyou", "0.05em", 1.30, false],
+        ["'Bodoni Moda', serif", "ILOVEYOU", "0.20em", 1.02, true],
+        ["'Alex Brush', cursive", "Iloveyou", "0.05em", 1.36, false],
+        ["'Abril Fatface', serif", "ILOVEYOU", "0.14em", 1.04, false],
+        ["'Allura', cursive", "Iloveyou", "0.06em", 1.38, false],
+        ["'Orbitron', sans-serif", "ILOVEYOU", "0.26em", 0.94, false],
+        ["'Sacramento', cursive", "Iloveyou", "0.06em", 1.42, false],
+        ["'Cormorant Garamond', serif", "Iloveyou", "0.18em", 1.16, true],
+        ["'Parisienne', cursive", "Iloveyou", "0.06em", 1.32, false],
+        ["'Cinzel Decorative', serif", "ILOVEYOU", "0.18em", 1.00, false],
+        ["'Pinyon Script', cursive", "Iloveyou", "0.06em", 1.38, false],
+        ["'Poiret One', sans-serif", "ILOVEYOU", "0.30em", 1.08, false],
+        ["'Tangerine', cursive", "Iloveyou", "0.06em", 1.55, false],
+        ["'UnifrakturMaguntia', serif", "Iloveyou", "0.10em", 1.18, false],
+        ["'Monoton', cursive", "ILOVEYOU", "0.18em", 0.98, false],
+        ["'Satisfy', cursive", "Iloveyou", "0.06em", 1.28, false],
+        ["'Italiana', serif", "ILOVEYOU", "0.28em", 1.08, false],
+        ["'Caveat', cursive", "Iloveyou", "0.06em", 1.32, false],
+        ["'Syne', sans-serif", "ILOVEYOU", "0.18em", 0.96, false],
+        ["'Arizonia', cursive", "Iloveyou", "0.06em", 1.36, false],
+        ["'DM Serif Display', serif", "ILOVEYOU", "0.18em", 1.06, false],
+        ["'Bad Script', cursive", "Iloveyou", "0.08em", 1.22, false],
+        ["'Libre Baskerville', serif", "ILOVEYOU", "0.22em", 0.96, false],
+        ["'Berkshire Swash', cursive", "Iloveyou", "0.06em", 1.18, false],
+        ["'Julius Sans One', sans-serif", "ILOVEYOU", "0.30em", 1.02, false],
+        ["'Bilbo Swash Caps', cursive", "Iloveyou", "0.06em", 1.42, false],
+        ["'Yeseva One', serif", "ILOVEYOU", "0.18em", 1.04, false],
+        ["'Calligraffitti', cursive", "Iloveyou", "0.08em", 1.22, false],
+        ["'Prata', serif", "ILOVEYOU", "0.24em", 1.04, false],
+        ["'Charm', cursive", "Iloveyou", "0.08em", 1.24, false],
+        ["'Rozha One', serif", "ILOVEYOU", "0.16em", 1.12, false],
+        ["'Courgette', cursive", "Iloveyou", "0.06em", 1.18, false],
+        ["'Righteous', sans-serif", "ILOVEYOU", "0.18em", 1.02, false],
+        ["'Euphoria Script', cursive", "Iloveyou", "0.06em", 1.40, false],
+        ["'Megrim', cursive", "ILOVEYOU", "0.24em", 1.08, false],
+        ["'Felipa', cursive", "Iloveyou", "0.08em", 1.24, false],
+        ["'Audiowide', sans-serif", "ILOVEYOU", "0.20em", 0.94, false],
+        ["'Herr Von Muellerhoff', cursive", "Iloveyou", "0.06em", 1.50, false],
+        ["'Baskervville', serif", "Iloveyou", "0.20em", 1.10, true],
+        ["'Italianno', cursive", "Iloveyou", "0.06em", 1.48, false],
+        ["'Bellefair', serif", "ILOVEYOU", "0.26em", 1.12, false],
+        ["'Kaushan Script', cursive", "Iloveyou", "0.06em", 1.22, false],
+        ["'Bungee Hairline', sans-serif", "ILOVEYOU", "0.24em", 0.96, false],
+        ["'Kristi', cursive", "Iloveyou", "0.08em", 1.48, false],
+        ["'Bungee Shade', cursive", "ILOVEYOU", "0.14em", 0.96, false],
+        ["'La Belle Aurore', cursive", "Iloveyou", "0.06em", 1.32, false],
+        ["'Caesar Dressing', cursive", "ILOVEYOU", "0.22em", 1.08, false],
+        ["'League Script', cursive", "Iloveyou", "0.06em", 1.38, false],
+        ["'Codystar', cursive", "ILOVEYOU", "0.26em", 1.02, false],
+        ["'Lobster', cursive", "Iloveyou", "0.06em", 1.20, false],
+        ["'Dorsa', sans-serif", "ILOVEYOU", "0.32em", 1.28, false],
+        ["'Lobster Two', cursive", "Iloveyou", "0.06em", 1.24, true],
+        ["'Elsie Swash Caps', serif", "Iloveyou", "0.10em", 1.14, false],
+        ["'Lovers Quarrel', cursive", "Iloveyou", "0.06em", 1.52, false],
+        ["'Expletus Sans', sans-serif", "ILOVEYOU", "0.20em", 0.98, false],
+        ["'Marck Script', cursive", "Iloveyou", "0.06em", 1.30, false],
+        ["'Fascinate Inline', cursive", "ILOVEYOU", "0.16em", 1.06, false],
+        ["'Meddon', cursive", "Iloveyou", "0.06em", 1.02, false],
+        ["'Flamenco', cursive", "ILOVEYOU", "0.22em", 1.12, false],
+        ["'Merienda', cursive", "Iloveyou", "0.06em", 1.12, false],
+        ["'Forum', serif", "ILOVEYOU", "0.26em", 1.10, false],
+        ["'Monsieur La Doulaise', cursive", "Iloveyou", "0.06em", 1.46, false],
+        ["'Fredericka the Great', serif", "ILOVEYOU", "0.16em", 1.08, false],
+        ["'Montez', cursive", "Iloveyou", "0.06em", 1.36, false],
+        ["'Glass Antiqua', cursive", "Iloveyou", "0.14em", 1.18, false],
+        ["'Mr De Haviland', cursive", "Iloveyou", "0.06em", 1.46, false],
+        ["'Gruppo', sans-serif", "ILOVEYOU", "0.32em", 1.12, false],
+        ["'Mrs Saint Delafield', cursive", "Iloveyou", "0.06em", 1.44, false],
+        ["'IM Fell English SC', serif", "Iloveyou", "0.22em", 1.12, false],
+        ["'Nothing You Could Do', cursive", "Iloveyou", "0.08em", 1.22, false],
+        ["'Limelight', cursive", "ILOVEYOU", "0.16em", 1.04, false],
+        ["'Pacifico', cursive", "Iloveyou", "0.06em", 1.18, false],
+        ["'Macondo Swash Caps', cursive", "Iloveyou", "0.12em", 1.16, false],
+        ["'Petit Formal Script', cursive", "Iloveyou", "0.06em", 1.18, false],
+        ["'Major Mono Display', monospace", "ILOVEYOU", "0.18em", 0.96, false],
+        ["'Qwigley', cursive", "Iloveyou", "0.06em", 1.54, false],
+        ["'Marcellus', serif", "ILOVEYOU", "0.26em", 1.06, false],
+        ["'Reenie Beanie', cursive", "Iloveyou", "0.08em", 1.44, false],
+        ["'Michroma', sans-serif", "ILOVEYOU", "0.26em", 0.88, false],
+        ["'Rochester', cursive", "Iloveyou", "0.06em", 1.32, false],
+        ["'Special Elite', monospace", "ILOVEYOU", "0.20em", 1.00, false],
+        ["'Rouge Script', cursive", "Iloveyou", "0.06em", 1.42, false],
+        ["'Aclonica', sans-serif", "ILOVEYOU", "0.18em", 1.00, false],
+        ["'Shadows Into Light', cursive", "Iloveyou", "0.10em", 1.24, false],
+        ["'Aladin', cursive", "Iloveyou", "0.10em", 1.24, false],
+        ["'Almendra Display', serif", "Iloveyou", "0.14em", 1.24, false],
+        ["'Amatic SC', cursive", "ILOVEYOU", "0.24em", 1.32, false],
+        ["'Covered By Your Grace', cursive", "Iloveyou", "0.08em", 1.28, false],
+        ["'Croissant One', cursive", "Iloveyou", "0.08em", 1.14, false],
+        ["'Delius Swash Caps', cursive", "Iloveyou", "0.08em", 1.14, false],
+        ["'Engagement', cursive", "Iloveyou", "0.06em", 1.46, false],
+        ["'Gloria Hallelujah', cursive", "Iloveyou", "0.08em", 1.12, false],
+        ["'Homemade Apple', cursive", "Iloveyou", "0.06em", 1.04, false],
+        ["'Knewave', cursive", "ILOVEYOU", "0.16em", 1.06, false],
+        ["'Miltonian Tattoo', serif", "ILOVEYOU", "0.12em", 1.04, false],
+        ["'Mystery Quest', cursive", "Iloveyou", "0.10em", 1.16, false],
+        ["Georgia, serif", "ILOVEYOU", "0.26em", 1.02, true]
       ];
 
-      // Shuffle order once so all 100 unique fonts cycle without repeating any font
       for (let i = UNIQUE_NAME_FONTS.length - 1; i > 0; i--) {
         const j = Math.floor(rand() * (i + 1));
         const tmp = UNIQUE_NAME_FONTS[i];
@@ -1397,6 +1539,7 @@
       sourceImg.onload = () => buildTypographicPortrait(sourceImg);
       sourceImg.src = EYE_IMAGE_SRC;
 
+      ambientAudio.tryAutoplayOnOpen();
       requestAnimationFrame(render);
     })();
   </script>
