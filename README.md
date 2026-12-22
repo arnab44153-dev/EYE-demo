@@ -6,7 +6,7 @@ An interactive, browser-based visual experience that forms a typographic portrai
 
 ## 🌐 Live Demo
 
-Open the project locally by following the setup instructions below. A hosted demo link can be added here once GitHub Pages is enabled.
+**[View EYE Demo](https://arnab44153-dev.github.io/EYE-demo/)**
 
 ---
 
@@ -44,28 +44,8 @@ EYE-demo/
 │
 ├── index.html   # Main webpage, styling, animation and interactions
 ├── song.mp3     # Background audio
-└── README.md   # Project documentation
+└── README.md    # Project documentation
 ```
-
----
-
-## 🚀 Run Locally
-
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/arnab44153-dev/EYE-demo.git
-   ```
-
-2. Open the project folder:
-
-   ```bash
-   cd EYE-demo
-   ```
-
-3. Open `index.html` in your browser.
-
-   Keep `song.mp3` in the same folder so the sound control can load the audio file.
 
 ---
 
